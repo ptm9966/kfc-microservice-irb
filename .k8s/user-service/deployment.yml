@@ -29,26 +29,26 @@ spec:
             - name: PORT
               value: "8082"
             - name: SQL_SERVER
-              value: kfc-sql-server.domain-services-v3.svc.cluster.local
+              value: sql-pm-ea1-arb-qa01-dp-utrk.database.windows.net
             - name: SQL_PORT
               value: "1433"
             - name: SQL_DATABASE
-              value: users-database
+              value: User
             - name: SQL_CREATE_DATABASE
               value: "false"
             - name: SQL_ENCRYPT
               value: "true"
             - name: SQL_TRUST_SERVER_CERTIFICATE
-              value: "true"
+              value: "false"
             - name: SQL_AUTO_CREATE_SCHEMA
               value: "true"
             - name: SQL_USER
-              value: sa
+              value: IBDBDEVUSER
             - name: SQL_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: kfc-sql-server-secrets
-                  key: MSSQL_SA_PASSWORD
+                  name: user-service-secrets
+                  key: SQL_PASSWORD
             - name: JWT_SECRET
               valueFrom:
                 secretKeyRef:

@@ -28,6 +28,20 @@ AUTH0_MGMT_CLIENT_SECRET=your-management-api-client-secret
 
 The Auth0 application must have a Machine to Machine application authorized for the Auth0 Management API with `read:users` and `read:users_app_metadata` scopes.
 
+## Azure SQL connection (AKS)
+
+The Kubernetes User deployment connects to the configured Azure SQL server on
+port `1433`, using database `User` and login `IBDBDEVUSER`. It requires
+encryption and validates the server certificate. The Kubernetes deployment
+reads the password from the `SQL_PASSWORD` key in the existing
+`user-service-secrets` Secret in the `domain-services-v3` namespace. Replace
+the placeholder securely before applying the Secret; do not commit a real
+password to the repository.
+
+The service currently has `SQL_AUTO_CREATE_SCHEMA=true`, so the SQL login must
+have permission to create or alter the required schema objects. Otherwise,
+provision the schema separately and set that environment variable to `false`.
+
 ## API Endpoints
 
 ### POST /auth/signup
