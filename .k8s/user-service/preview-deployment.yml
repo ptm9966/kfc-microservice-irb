@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user-service-preview
+  namespace: domain-services-v3
+  labels:
+    app: user-service-preview
+    version: preview
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: user-service-preview
+      version: preview
+  template:
+    metadata:
+      labels:
+        app: user-service-preview
+        version: preview
+    spec:
+      containers:
+        - name: user-service-preview
+          image: ghcr.io/ptm9966/kfc-usermicroservice-irb:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8082
+              protocol: TCP
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: PORT
+              value: "8082"
+            - name: SQL_SERVER
+              value: sql-pm-ea1-arb-qa01-dp-utrk.database.windows.net
+            - name: SQL_PORT
+              value: "1433"
+            - name: SQL_DATABASE
+              value: User
+            - name: SQL_CREATE_DATABASE
+              value: "false"
+            - name: SQL_ENCRYPT
+              value: "true"
+            - name: SQL_TRUST_SERVER_CERTIFICATE
+              value: "false"
+            - name: SQL_AUTO_CREATE_SCHEMA
+              value: "false"
+            - name: SQL_USER
+              value: IBDBDEVUSER
+            - name: SQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: user-service-secrets
+                  key: SQL_PASSWORD
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: user-service-secrets
+                  key: JWT_SECRET
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          livenessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
