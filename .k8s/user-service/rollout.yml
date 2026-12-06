@@ -1,25 +1,32 @@
-apiVersion: apps/v1
-kind: Deployment
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
 metadata:
-  name: user-service-preview
+  name: user-service-rollout
   namespace: domain-services-v3
   labels:
-    app: user-service-preview
-    version: preview
+    app: user-service
 spec:
+  strategy:
+    blueGreen:
+      activeService: user-service
+      previewService: user-service-preview
+      autoPromotionEnabled: true
+      scaleDownDelaySeconds: 300
+      prePromotionAnalysis:
+        templates:
+          - templateName: orders-service-health
   replicas: 1
   selector:
     matchLabels:
-      app: user-service-preview
-      version: preview
+      app: user-service
   template:
     metadata:
       labels:
-        app: user-service-preview
-        version: preview
+        app: user-service
     spec:
+      serviceAccountName: user-service-sa
       containers:
-        - name: user-service-preview
+        - name: user-service
           image: ghcr.io/ptm9966/kfc-usermicroservice-irb:latest
           imagePullPolicy: Always
           ports:
@@ -44,7 +51,7 @@ spec:
             - name: SQL_TRUST_SERVER_CERTIFICATE
               value: "false"
             - name: SQL_AUTO_CREATE_SCHEMA
-              value: "false"
+              value: "true"
             - name: SQL_USER
               value: IBDBDEVUSER
             - name: SQL_PASSWORD

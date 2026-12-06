@@ -50,7 +50,7 @@ spec:
                   name: order-service-secrets
                   key: SQL_PASSWORD
             - name: USERS_SERVICE_URL
-              value: http://users-service.domain-services-v3.svc.cluster.local:8082
+              value: http://user-service.domain-services-v3.svc.cluster.local:8082
           readinessProbe:
             httpGet:
               path: /health

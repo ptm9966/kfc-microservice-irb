@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: orders-service-health
+  namespace: domain-services-v3
+spec:
+  metrics:
+    - name: is_version_up
+      interval: 15s
+      count: 25
+      failureLimit: 20
+      successCondition: result == "ok"
+      provider:
+        web:
+          url: http://orders-service-preview.domain-services-v3.svc.cluster.local:8081/health
+          method: GET
+          timeoutSeconds: 5
+          jsonPath: "{$.status}"

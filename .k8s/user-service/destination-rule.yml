@@ -4,6 +4,7 @@ metadata:
   name: user-service-preview
   namespace: domain-services-v3
 spec:
+  host: user-service-preview
   trafficPolicy:
     loadBalancer:
       simple: LEAST_REQUEST
@@ -14,9 +15,10 @@ spec:
 apiVersion: networking.istio.io/v1
 kind: DestinationRule
 metadata:
-  name: user-service-preview
+  name: user-service
   namespace: domain-services-v3
 spec:
+  host: user-service
   trafficPolicy:
     loadBalancer:
       simple: LEAST_REQUEST

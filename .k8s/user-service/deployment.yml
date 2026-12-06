@@ -1,22 +1,22 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: users-service
+  name: user-service
   namespace: domain-services-v3
   labels:
-    app: users-service
+    app: user-service
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: users-service
+      app: user-service
   template:
     metadata:
       labels:
-        app: users-service
+        app: user-service
     spec:
       containers:
-        - name: users-service
+        - name: user-service
           image: ghcr.io/ptm9966/kfc-usermicroservice-irb:latest
           imagePullPolicy: Always
           ports:

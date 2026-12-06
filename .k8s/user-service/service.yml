@@ -1,14 +1,14 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: users-service
+  name: user-service
   namespace: domain-services-v3
   labels:
-    app: users-service
+    app: user-service
 spec:
   type: ClusterIP
   selector:
-    app: users-service
+    app: user-service
   ports:
     - name: http
       port: 8082
@@ -27,8 +27,7 @@ metadata:
 spec:
   type: ClusterIP
   selector:
-    app: user-service-preview
-    version: preview
+    app: user-service
   ports:
     - name: http
       port: 8082
