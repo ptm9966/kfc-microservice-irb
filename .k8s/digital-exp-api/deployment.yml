@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: digital-exp-api
-          image: ghcr.io/ptm9966/kfc-digital-exp-api-irb:latest
+          image: registry.gitlab.com/digital-platform5850447/domain-services-v3/kfc-microservices/digital-exp-api:latest
           imagePullPolicy: Always
           ports:
             - name: http

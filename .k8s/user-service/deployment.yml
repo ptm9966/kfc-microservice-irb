@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: user-service
-          image: ghcr.io/ptm9966/kfc-usermicroservice-irb:latest
+          image: registry.gitlab.com/digital-platform5850447/domain-services-v3/kfc-microservices/users-service:latest
           imagePullPolicy: Always
           ports:
             - name: http

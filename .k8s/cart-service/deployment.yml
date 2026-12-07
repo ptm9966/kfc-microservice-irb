@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: cart-service
-          image: ghcr.io/ptm9966/kfc-cartmicroservice-irb:latest
+          image: registry.gitlab.com/digital-platform5850447/domain-services-v3/kfc-microservices/cart-service:latest
           imagePullPolicy: Always
           ports:
             - name: http
